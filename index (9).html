@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SLANT — Oversized tees, basic tops, sweatpants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ECECED; --paper:#FFFFFF; --ink:#1A1A1A; --mute:#6A6A70; --line:#D3D3D6; --accent:#1B2A5C; --on-accent:#FFFFFF; --tint:#EDEDED; --box:#FFFFFF;
+}
+:root{color-scheme:light}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,.logo,.pname{font-family:Syne,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:inline-flex;align-items:center;gap:14px;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.4rem);letter-spacing:.03em;text-decoration:none;line-height:1}
+.logo .mk{display:inline-flex;align-items:flex-end;gap:4px;transform:skewX(-18deg)}
+.logo .mk i{display:block;width:7px;background:var(--ink)}
+.logo .mk i:nth-child(1){height:16px}.logo .mk i:nth-child(2){height:26px}.logo .mk i:nth-child(3){height:36px}
+.logo .wm{display:inline-block;transform:skewX(-22deg)}
+.logo .wm b{font-weight:inherit}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.bagbtn{font:inherit;font-weight:700;border:0;background:var(--accent);color:#fff;padding:9px 18px;cursor:pointer;border-radius:999px}
+.bagbtn:hover{opacity:.9}
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,70px)}
+h1{font-weight:700;font-size:clamp(2.4rem,6.4vw,5rem);line-height:1;letter-spacing:-.04em;margin:0;max-width:15ch}
+.lead{color:var(--mute);font-size:1.15rem;max-width:42ch;margin:22px 0 0}
+.showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,3vw,32px);padding-bottom:clamp(60px,9vw,120px)}
+.panel{display:flex;flex-direction:column;gap:16px;background:linear-gradient(160deg,#FFFFFF,#F2F2F4);padding:clamp(14px,2.5vw,28px);border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.08),0 16px 30px -8px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.panel:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #fff,0 3px 5px rgba(0,0,0,.08),0 22px 36px -8px rgba(0,0,0,.3)}
+.stage{aspect-ratio:1/1;display:grid;place-items:center;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 2px 10px rgba(0,0,0,.1)}
+.stage svg{width:62%;height:auto;fill:var(--c);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;transition:fill .25s;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28))}
+.pn{font:700 clamp(1.3rem,2.6vw,1.9rem)/1.1 Syne,sans-serif;letter-spacing:-.035em;margin:0 0 10px}
+.pd{color:var(--mute);margin:0 0 8px}
+.pp{font-weight:700;font-size:1.2rem;margin:0}
+.swatches{display:flex;gap:10px}
+.swatches button{width:26px;height:26px;box-shadow:0 2px 3px rgba(0,0,0,.25);border-radius:50%;background:var(--c);border:1px solid var(--ink);cursor:pointer;padding:0}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--box),0 0 0 4px var(--ink)}
+.sizes{display:flex;gap:8px;margin-bottom:22px;max-width:320px}
+.sizes button{flex:1;font:inherit;font-weight:500;background:none;color:var(--ink);border:1px solid #BDBDC2;padding:9px 0;cursor:pointer;border-radius:10px;background:#fff}
+.sizes button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.add{width:100%;max-width:320px;font:700 1rem "Hanken Grotesk",sans-serif;background:var(--accent);color:var(--on-accent);border:0;padding:15px;cursor:pointer;border-radius:12px;box-shadow:0 4px 0 #0F1A3D}
+.add:hover{opacity:.92}
+.add:active{transform:translateY(3px);box-shadow:0 1px 0 #0F1A3D}
+.about{border-top:1px solid var(--line);padding:clamp(56px,8vw,100px) 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(28px,5vw,64px)}
+h2{font-weight:700;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.03em;margin:0 0 10px;line-height:1.1}
+.cols>div{background:linear-gradient(160deg,#FFFFFF,#F2F2F4);padding:clamp(22px,3vw,34px);border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.08),0 16px 30px -8px rgba(0,0,0,.25)}
+.cols p{margin:0;color:var(--mute);max-width:32ch}
+.signup{border-top:1px solid var(--line);padding:clamp(56px,8vw,100px) 0}
+.signup .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
+.signup p{color:var(--mute);margin:0}
+form{display:flex;gap:0;border:1px solid var(--ink);border-radius:14px;overflow:hidden}
+form input{flex:1;min-width:0;font:inherit;padding:14px 16px;border:0;background:var(--paper);color:var(--ink)}
+form input::placeholder{color:var(--mute)}
+form button{font:700 1rem "Hanken Grotesk",sans-serif;background:var(--accent);color:#fff;border:0;padding:0 24px;cursor:pointer}
+.note{min-height:1.6em;margin:10px 0 0;font-weight:500}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media (max-width:860px){.signup .wrap{grid-template-columns:1fr}nav a{display:none}}
+@media (max-width:600px){.showcase{gap:10px}.panel{padding:8px;gap:8px;border-radius:16px}.swatches button{width:22px;height:22px}.pn{font-size:.95rem}.pd{font-size:.75rem;line-height:1.35;margin:2px 0 4px}.pp{font-size:.95rem}.stage svg{width:70%}.sizes{gap:3px;margin-bottom:0}.sizes button{padding:6px 0;font-size:.72rem}.add{padding:10px 4px;font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}.panel:hover{transform:none}.stage svg{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tee" viewBox="0 0 120 120"><path d="M34 14 L52 10 Q60 20 68 10 L86 14 L112 40 L98 54 L90 46 V108 H30 V46 L22 54 L8 40 Z"/></symbol>
+  <symbol id="top" viewBox="0 0 120 120"><path d="M38 24 L52 20 Q60 30 68 20 L82 24 L102 48 L90 58 L84 50 V94 H36 V50 L30 58 L18 48 Z"/></symbol>
+  <symbol id="pants" viewBox="0 0 120 120"><path d="M36 10 H84 L92 108 H66 L60 46 L54 108 H28 Z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="SLANT home"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span><span class="wm"><b style="--i:0">S</b><b style="--i:1">L</b><b style="--i:2">A</b><b style="--i:3">N</b><b style="--i:4">T</b></span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#list">Drop list</a>
+      <button class="bagbtn" id="bag" aria-label="Bag, 0 items">Bag (<span id="count">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Oversized tees, basic tops and sweatpants.</h1>
+    <p class="lead">Heavy cotton, loose fit, made in small batches. Three essentials, each in two colors.</p>
+  </div>
+
+  <div class="wrap" id="shop"><div class="showcase" id="showcase"></div></div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="cols">
+        <div><h2>Heavy cotton</h2><p>Thick jersey and brushed fleece that keep their shape wash after wash.</p></div>
+        <div><h2>Roomy fit</h2><p>Dropped shoulders and a long body. Size down for a closer fit.</p></div>
+        <div><h2>Small batches</h2><p>We make limited runs, so each drop is gone when it is gone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="list">
+    <div class="wrap">
+      <div><h2>Get the drop list</h2><p>Be first to know when new pieces land.</p></div>
+      <div>
+        <form id="form" novalidate>
+          <input type="email" id="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+          <button type="submit">Join</button>
+        </form>
+        <p class="note" id="note" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SLANT. All rights reserved.</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+const items=[
+  {n:"Oversized Tee",t:"tee",p:34,cn:"Black",c:"#1A1A1A",d:"Heavy cotton, 240 gsm"},
+  {n:"Oversized Tee",t:"tee",p:34,cn:"White",c:"#FFFFFF",d:"Heavy cotton, 240 gsm"},
+  {n:"Basic Top",t:"top",p:26,cn:"Grey",c:"#C9C9CE",d:"Half sleeve, 200 gsm"},
+  {n:"Basic Top",t:"top",p:26,cn:"Black",c:"#1A1A1A",d:"Half sleeve, 200 gsm"},
+  {n:"Sweatpants",t:"pants",p:52,cn:"Black",c:"#1A1A1A",d:"Brushed fleece"},
+  {n:"Sweatpants",t:"pants",p:52,cn:"Grey",c:"#8C8C91",d:"Brushed fleece"}
+];
+const $=id=>document.getElementById(id);
+let count=0;
+const COLS={tee:[["Black","#1A1A1A"],["White","#FFFFFF"]],top:[["Grey","#C9C9CE"],["Black","#1A1A1A"]],pants:[["Black","#1A1A1A"],["Grey","#8C8C91"]]};
+items.forEach(g=>{
+  let size="M";
+  const el=document.createElement("article");el.className="panel";
+  el.innerHTML='<div class="stage" style="--c:'+g.c+'"><svg viewBox="0 0 120 120" role="img" aria-label="'+g.n+', '+g.cn+'"><use href="#'+g.t+'"/></svg></div>'+
+    '<div><h2 class="pn">'+g.n+'</h2><p class="pd"><span class="cn">'+g.cn+'</span> · '+g.d+'</p><p class="pp">$'+g.p+'</p></div>'+
+    '<div class="swatches" role="group" aria-label="Color"></div><div class="sizes" role="group" aria-label="Size"></div><button class="add">Add to bag</button>';
+  const stage=el.querySelector(".stage"),cn=el.querySelector(".cn"),sw=el.querySelector(".swatches"),sz=el.querySelector(".sizes"),svg=el.querySelector("svg");
+  COLS[g.t].forEach(c=>{
+    const b=document.createElement("button");b.style.setProperty("--c",c[1]);b.setAttribute("aria-label",c[0]);b.setAttribute("aria-pressed",c[0]===g.cn);
+    b.addEventListener("click",()=>{g.cn=c[0];stage.style.setProperty("--c",c[1]);cn.textContent=c[0];svg.setAttribute("aria-label",g.n+", "+c[0]);sw.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b))});
+    sw.appendChild(b);
+  });
+  ["S","M","L","XL"].forEach(s=>{
+    const b=document.createElement("button");b.textContent=s;b.setAttribute("aria-pressed",s===size);
+    b.addEventListener("click",()=>{size=s;sz.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b))});
+    sz.appendChild(b);
+  });
+  const add=el.querySelector(".add");
+  add.addEventListener("click",()=>{count++;$("count").textContent=count;$("bag").setAttribute("aria-label","Bag, "+count+" items");
+    add.textContent="Added, "+g.cn+" "+size;setTimeout(()=>add.textContent="Add to bag",1500)});
+  $("showcase").appendChild(el);
+});
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("email").value.trim(),n=$("note");
+  if(!/^\S+@\S+\.\S+$/.test(v)){n.textContent="Enter a valid email address, like name@example.com.";return}
+  n.textContent="You’re on the list. We’ll email you before the next drop.";e.target.reset();
+});
+</script>
+</body>
+</html>
